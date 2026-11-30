@@ -1,0 +1,254 @@
+{
+ "configurations": {
+  "baseline": {
+   "api_cost_usd": null,
+   "cohort_counts": {
+    "customer_generalization": {
+     "expected_review": 8,
+     "expected_validated": 8,
+     "fixtures": 16
+    },
+    "legacy_customer_missing": {
+     "expected_review": 30,
+     "expected_validated": 0,
+     "fixtures": 30
+    }
+   },
+   "complete_invoice_accuracy": {
+    "accuracy": 0.2826,
+    "correct": 13,
+    "evaluated": 46
+   },
+   "end_to_end_success_rate": 1.0,
+   "evaluation_failures": [],
+   "field_exact_or_numeric_accuracy": {
+    "currency": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "customer_name": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "customer_tax_id": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "discount": {
+     "accuracy": 0.8043,
+     "correct": 37,
+     "evaluated": 46
+    },
+    "due_date": {
+     "accuracy": 0.3261,
+     "correct": 15,
+     "evaluated": 46
+    },
+    "invoice_date": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "invoice_number": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "line_items": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "subtotal": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "supplier_name": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "supplier_tax_id": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "tax_amount": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "total_amount": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    }
+   },
+   "financial_reconciliation": {
+    "accuracy": 0.8696,
+    "correct": 40,
+    "evaluated": 46,
+    "expected_discrepant": 7,
+    "expected_reconciled": 39,
+    "expected_reconciled_rate": 0.8478,
+    "false_reconciliation_acceptance": 0,
+    "false_reconciliation_rejection": 6
+   },
+   "legacy_label_conflicts": 22,
+   "missing_field_detection": {
+    "false_negative": 0,
+    "false_positive": 40,
+    "precision": 0.7778,
+    "recall": 1.0,
+    "true_positive": 140
+   },
+   "note": "Synthetic text-fixture results for the deterministic demo parser only; not real-world, OCR, or LLM accuracy. Original known_valid labels are retained for audit, while current validation scores use expected_status.",
+   "schema_validity_rate": 1.0,
+   "validation_classification": {
+    "accuracy": 0.9783,
+    "evaluated": 46,
+    "false_acceptance": 1,
+    "false_acceptance_rate": 0.0263,
+    "false_review": 0,
+    "false_review_rate": 0.0,
+    "review_detection_rate": 0.9737,
+    "true_acceptance": 8,
+    "true_review": 37,
+    "valid_acceptance_rate": 1.0
+   }
+  },
+  "improved": {
+   "api_cost_usd": null,
+   "cohort_counts": {
+    "customer_generalization": {
+     "expected_review": 8,
+     "expected_validated": 8,
+     "fixtures": 16
+    },
+    "legacy_customer_missing": {
+     "expected_review": 30,
+     "expected_validated": 0,
+     "fixtures": 30
+    }
+   },
+   "complete_invoice_accuracy": {
+    "accuracy": 1.0,
+    "correct": 46,
+    "evaluated": 46
+   },
+   "end_to_end_success_rate": 1.0,
+   "evaluation_failures": [],
+   "field_exact_or_numeric_accuracy": {
+    "currency": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "customer_name": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "customer_tax_id": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "discount": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "due_date": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "invoice_date": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "invoice_number": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "line_items": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "subtotal": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "supplier_name": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "supplier_tax_id": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "tax_amount": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    },
+    "total_amount": {
+     "accuracy": 1.0,
+     "correct": 46,
+     "evaluated": 46
+    }
+   },
+   "financial_reconciliation": {
+    "accuracy": 1.0,
+    "correct": 46,
+    "evaluated": 46,
+    "expected_discrepant": 7,
+    "expected_reconciled": 39,
+    "expected_reconciled_rate": 0.8478,
+    "false_reconciliation_acceptance": 0,
+    "false_reconciliation_rejection": 0
+   },
+   "legacy_label_conflicts": 22,
+   "missing_field_detection": {
+    "false_negative": 0,
+    "false_positive": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_positive": 140
+   },
+   "note": "Synthetic text-fixture results for the deterministic demo parser only; not real-world, OCR, or LLM accuracy. Original known_valid labels are retained for audit, while current validation scores use expected_status.",
+   "schema_validity_rate": 1.0,
+   "validation_classification": {
+    "accuracy": 1.0,
+    "evaluated": 46,
+    "false_acceptance": 0,
+    "false_acceptance_rate": 0.0,
+    "false_review": 0,
+    "false_review_rate": 0.0,
+    "review_detection_rate": 1.0,
+    "true_acceptance": 8,
+    "true_review": 38,
+    "valid_acceptance_rate": 1.0
+   }
+  }
+ },
+ "dataset_size": 46,
+ "expected_outcomes": {
+  "failed": 0,
+  "review_required": 38,
+  "validated": 8
+ },
+ "mode": "deterministic_demo_parser",
+ "positive_class": "invoice requires human review"
+}

@@ -1,0 +1,29 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests (offline, demo mode)
+        env:
+          INVOICEIQ_DEMO_MODE: "true"
+          OPENAI_API_KEY: ""
+        run: python -m pytest -q
+      - name: Evaluation reproducibility
+        env:
+          INVOICEIQ_DEMO_MODE: "true"
+        run: python -m invoiceiq.evaluation > /dev/null

@@ -25,6 +25,9 @@ flowchart LR
 - `POST /extract`: supported file validation, size limit, multi-page digital PDF extraction, optional OCR, structured invoice data, validation and processing metadata.
 - `POST /validate`: independently validates a structured invoice.
 - `GET /health`, `GET /evaluation/summary`, and `POST /review`.
+- `POST /export/csv?part=header|line_items`: CSV of a supplied structured invoice; free-text cells that could run as spreadsheet formulas are prefixed with `'`.
+- `POST /duplicates`: stateless duplicate screening of up to 500 supplied invoices (exact supplier + number, or possible: same supplier, total and date). A review aid, nothing is stored.
+- `source_pages`: best-effort page numbers where each extracted value visibly appears in the document text. Fields not found get no entry; values are never guessed.
 - Pydantic models, field extraction state, line items, and structured validation outcomes.
 - Demo parser for offline operation, with no provider calls; OpenAI Responses API structured extraction when explicitly configured.
 - 46 synthetic text fixtures (30 legacy and 16 customer-generalization cases) and a reproducible comparison between baseline and improved deterministic parser configurations.
@@ -40,7 +43,7 @@ cd "C:\Users\sarth\Documents\ChatGPT\project kema"
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 python -m invoiceiq
 ```
@@ -84,7 +87,7 @@ To return to offline demo mode, set `INVOICEIQ_DEMO_MODE=true` in `.env`, restar
 
 ### OCR dependency
 
-Digital PDFs work without Tesseract. Images and scanned PDFs require both the `pytesseract` Python package and the Tesseract executable on `PATH`. Install Tesseract separately on Windows and check `tesseract --version`. Without it, OCR-dependent files return an actionable error.
+Digital PDFs work without Tesseract. Set `OCR_LANGS` (default `eng`, e.g. `eng+ara`) to choose Tesseract language packs; the packs must be installed separately. This only changes OCR; the demo parser's labels are English, so Arabic invoices are not parsed reliably yet. Images and scanned PDFs require both the `pytesseract` Python package and the Tesseract executable on `PATH`. Install Tesseract separately on Windows and check `tesseract --version`. Without it, OCR-dependent files return an actionable error.
 
 ## JSON response
 
@@ -130,6 +133,14 @@ python -m invoiceiq.evaluation
 
 The output reports per-field exact or numeric-within-0.02 accuracy, complete-invoice accuracy, financial reconciliation accuracy (including false reconciliation acceptance/rejection), validation classification (false acceptance of review-required invoices and false review of valid invoices), schema validity, end-to-end fixture success, and measured local latency. API cost is not applicable because this evaluation calls only the deterministic parser. Results are written to ignored file `evaluation/results/latest.json`.
 
+### Stress evaluation
+
+```powershell
+python -m evaluation.stress
+```
+
+Perturbs the valid fixtures (layout noise, corrupted totals, ambiguous dates) and round-trips them through degraded images and Tesseract. It reports wrong-values-marked-`validated` ("unsafe acceptance"). Findings and known gaps are in `evaluation/STRESS_REPORT.md`; it is separate from the main evaluation, which is unchanged.
+
 The current 46-fixture set has 8 valid and 38 review-required cases under today's validation rules. The original 30 fixtures all omit the now-required customer name; their historical labels are preserved, and the 22 old `known_valid` labels are disclosed as conflicts rather than counted as valid acceptance. The additional 16 cases include 8 complete valid invoices and 8 invalid/review cases.
 
 This comparison measures a deterministic parser ablation on synthetic labeled text only. It does not measure live model performance, OCR, broad layout generalization, or real-world accuracy. The baseline deliberately omits due date and discount. The improved configuration extracts them where present; this is not an LLM prompt comparison. The latest recorded run is in `evaluation/REPORT.md`; rerun the command above to refresh it.
@@ -140,7 +151,9 @@ This comparison measures a deterministic parser ablation on synthetic labeled te
 pytest -q
 ```
 
-Core and MCP tests run offline with generated digital PDFs and no provider key. The API test module is also present, but in the current environment its first TestClient health test hangs and has not completed; do not interpret it as passing. Image/scanned OCR and live provider execution need their external dependencies/configuration and were not verified by the demo evaluation.
+Install with `requirements-dev.txt` (adds pytest/httpx). `constraints.txt` holds the exact versions the tests were run against: `pip install -r requirements-dev.txt -c constraints.txt`. CI (`.github/workflows/tests.yml`) runs the suite offline in demo mode.
+
+All tests run offline with generated PDFs and no provider key (182 passing on Python 3.13, Linux, Tesseract 5.3.4). The API-module hang seen on the original Windows machine did not reproduce on Linux; if it recurs, run `pytest tests/test_api.py -x -v` under a shell timeout and check for an inherited `INVOICEIQ_DEMO_MODE`/`OPENAI_API_KEY`. `tests/test_golden.py` locks the parser and validation outputs for every fixture (regenerate with `python tests/golden/generate_golden.py` only for an intended, reviewed behaviour change). `tests/test_live_mocked.py` exercises the live OpenAI code paths with a stubbed client; this checks our wiring, not that the real API accepts the requests. Live provider execution has still never been run.
 
 ## Controlled review tools and MCP
 
@@ -159,9 +172,10 @@ With the SDK CLI installed, the official development inspector can launch the se
 ## Limitations
 
 - The demo parser uses reusable label and table heuristics. Unusual layouts, OCR errors, unlabelled fields, and complex tax/discount structures can still require human review; demo output is not a measure of real-world model accuracy.
-- `source_pages` exists in the response but per-field provenance is not populated yet; ingestion preserves page markers in extracted text.
+- `source_pages` is best-effort text matching of the extracted value against page text; it is not a bounding box, and values that do not appear verbatim (for example after normalisation) get no entry.
+- Amounts with decimal commas or garbled characters can be read leniently (`57,75` -> 57); totals reconciliation usually flags the result but the parser does not yet mark such tokens uncertain. OCR misreads of names (`LLC` -> `LLG`) pass validation. See `evaluation/STRESS_REPORT.md`.
 - OCR quality depends on scan quality/Tesseract language packs; Arabic is not configured by default.
-- The 46 fixtures are synthetic text, not a representative sample of real invoices or varied scanned PDFs. No real model/OCR metrics are recorded.
+- The 46 fixtures are synthetic text, not a representative sample of real invoices or varied scanned PDFs. No real model metrics are recorded; OCR was only measured on synthetic renders (stress evaluation).
 - Live OpenAI extraction is implemented but requires credentials and was not run in this environment.
 - Live LLM extraction/tool calling requires credentials and was not exercised in this environment.
 - No database, authentication, retention policy, production hardening, accounting integrations, or compliance claim. Uploaded data is not intentionally persisted by the application.
