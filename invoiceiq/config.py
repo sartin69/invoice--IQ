@@ -17,6 +17,8 @@ class Settings:
     max_document_chars: int = int(os.getenv("MAX_DOCUMENT_CHARS", "30000"))
     validation_tolerance: float = float(os.getenv("VALIDATION_TOLERANCE", "0.02"))
     ocr_enabled: bool = os.getenv("OCR_ENABLED", "true").lower() == "true"
+    # Tesseract language packs, e.g. "eng" or "eng+ara". Packs must be installed separately.
+    ocr_languages: str = os.getenv("OCR_LANGS", "eng")
 
     @property
     def live_llm(self) -> bool:

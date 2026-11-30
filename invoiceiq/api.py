@@ -1,10 +1,13 @@
 import logging
 from typing import Annotated
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from invoiceiq.config import get_settings
-from invoiceiq.models import ExtractionResponse, Invoice, ValidationRequest, ValidationResult
+from invoiceiq.models import DuplicateCheckRequest, ExtractionResponse, Invoice, ValidationRequest, ValidationResult
 from invoiceiq.service import process_document
 from invoiceiq.services.ingestion import IngestionError
+from invoiceiq.services.duplicates import find_duplicates
+from invoiceiq.services.export import invoice_to_csv
 from invoiceiq.services.validation import validate_invoice
 
 logger = logging.getLogger("invoiceiq")
@@ -25,7 +28,7 @@ async def extract(file: Annotated[UploadFile, File(description="Invoice PDF, PNG
     if len(data) > limit:
         raise HTTPException(413, f"File exceeds {get_settings().max_upload_mb} MB limit.")
     try:
-        return process_document(data, filename)
+        return await run_in_threadpool(process_document, data, filename)  # keep OCR/PDF work off the event loop
     except IngestionError as exc:
         raise HTTPException(400, str(exc)) from exc
     except ValueError as exc:
@@ -51,3 +54,15 @@ def review(invoice: Invoice):
     from invoiceiq.agent import review_invoice
     return review_invoice(invoice)
 
+
+
+@app.post("/export/csv")
+def export_csv(invoice: Invoice, part: str = Query("header", pattern="^(header|line_items)$")):
+    """CSV of a supplied structured invoice. Free-text cells that could execute as spreadsheet formulas are neutralised."""
+    return Response(invoice_to_csv(invoice, part), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="invoiceiq-{part}.csv"'})
+
+
+@app.post("/duplicates")
+def duplicates(request: DuplicateCheckRequest):
+    """Stateless duplicate screening of a supplied batch (max 500). A review aid, not a fraud determination."""
+    return {"groups": find_duplicates(request.invoices)}

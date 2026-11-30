@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from io import BytesIO
 import logging
+import re
 from pathlib import Path
 from PIL import Image, UnidentifiedImageError
-import fitz
+import pymupdf as fitz
 from invoiceiq.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -12,6 +13,13 @@ SUPPORTED = {".pdf", ".png", ".jpg", ".jpeg"}
 
 class IngestionError(ValueError):
     pass
+
+
+def _ocr_language() -> str:
+    lang = get_settings().ocr_languages
+    if not re.fullmatch(r"[A-Za-z0-9_]+(\+[A-Za-z0-9_]+)*", lang):
+        raise IngestionError("OCR_LANGS must look like 'eng' or 'eng+ara'.")
+    return lang
 
 
 @dataclass
@@ -42,13 +50,14 @@ def extract_document(data: bytes, filename: str) -> DocumentText:
             return DocumentText("\n\n".join(parts), "digital_pdf", count)
         if not get_settings().ocr_enabled:
             raise IngestionError("No selectable text found in this PDF and OCR is disabled.")
+        lang = _ocr_language()
         try:
             import pytesseract
             ocr_parts = []
             for n, page in enumerate(doc, 1):
                 pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                 image = Image.open(BytesIO(pix.tobytes("png")))
-                text = pytesseract.image_to_string(image).strip()
+                text = pytesseract.image_to_string(image, lang=lang).strip()
                 if text:
                     ocr_parts.append(f"[Page {n}]\n{text}")
             if not ocr_parts:
@@ -64,9 +73,10 @@ def extract_document(data: bytes, filename: str) -> DocumentText:
         raise IngestionError("The image is corrupted or unreadable.") from exc
     if not get_settings().ocr_enabled:
         raise IngestionError("Image invoices require OCR, which is disabled.")
+    lang = _ocr_language()  # validate outside the broad handler below so the specific message is kept
     try:
         import pytesseract
-        text = pytesseract.image_to_string(image).strip()
+        text = pytesseract.image_to_string(image, lang=lang).strip()
     except Exception as exc:
         raise IngestionError("Image OCR needs Tesseract installed and available on PATH. See README OCR setup.") from exc
     if not text:
