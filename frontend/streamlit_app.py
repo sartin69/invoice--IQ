@@ -50,6 +50,14 @@ if page == "Process invoice":
         st.caption(f"Source: {payload['metadata']['text_source']} · Mode: {payload['metadata']['extraction_mode']} · {payload['metadata']['elapsed_ms']} ms")
         raw = json.dumps(payload, indent=2)
         st.download_button("Download validated JSON", raw, file_name="invoiceiq-result.json", mime="application/json")
+        try:
+            csv_reply = requests.post(f"{API}/export/csv", json=invoice, timeout=10)
+            if csv_reply.ok:
+                st.download_button("Download invoice CSV", csv_reply.text, file_name="invoiceiq-invoice.csv", mime="text/csv")
+        except requests.RequestException:
+            pass
+        if invoice.get("source_pages"):
+            st.caption("Found on page(s): " + ", ".join(f"{k.replace('_', ' ')}: {', '.join(map(str, v))}" for k, v in invoice["source_pages"].items()))
         with st.expander("Raw API response"):
             st.code(raw, language="json")
 

@@ -3,6 +3,7 @@ from uuid import uuid4
 from invoiceiq.models import ExtractionResponse, ProcessingMetadata
 from invoiceiq.services.extraction import extract_invoice
 from invoiceiq.services.ingestion import extract_document
+from invoiceiq.services.provenance import locate_sources
 from invoiceiq.services.validation import validate_invoice
 
 
@@ -10,6 +11,7 @@ def process_document(data: bytes, filename: str) -> ExtractionResponse:
     started = perf_counter()
     doc = extract_document(data, filename)
     invoice, mode = extract_invoice(doc.text)
+    invoice.source_pages = locate_sources(invoice, doc.text)  # overwrites any model-claimed provenance
     validation = validate_invoice(invoice)
     return ExtractionResponse(
         document_id=str(uuid4()), invoice=invoice, validation=validation,

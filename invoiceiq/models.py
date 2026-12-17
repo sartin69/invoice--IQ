@@ -76,3 +76,7 @@ class ToolReviewResponse(BaseModel):
     tool_results: list[dict[str, Any]]
     validation: ValidationResult
 
+
+
+class DuplicateCheckRequest(BaseModel):
+    invoices: list[Invoice] = Field(max_length=500)

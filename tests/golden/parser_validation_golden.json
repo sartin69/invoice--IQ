@@ -1,0 +1,5071 @@
+{
+ "invalid-ambiguous-customer::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "uncertain",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-10",
+   "invoice_number": "SO-2",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Silver Oak Goods Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-ambiguous-customer::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "uncertain",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-10",
+   "invoice_number": "SO-2",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Silver Oak Goods Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-ambiguous-invoice-date::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Greenfield Studio FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "uncertain",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": null,
+   "invoice_number": "WP-4",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "50.00",
+   "supplier_address": null,
+   "supplier_name": "Willow Path Trading LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "2.50",
+   "total_amount": "52.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:invoice_date"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:total_amount",
+    "currency:identified",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: invoice date"
+   ]
+  }
+ },
+ "invalid-ambiguous-invoice-date::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Greenfield Studio FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "uncertain",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": null,
+   "invoice_number": "WP-4",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "50.00",
+   "supplier_address": null,
+   "supplier_name": "Willow Path Trading LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "2.50",
+   "total_amount": "52.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:invoice_date"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:total_amount",
+    "currency:identified",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: invoice date"
+   ]
+  }
+ },
+ "invalid-customer-address-without-name::baseline": {
+  "invoice": {
+   "currency": "GBP",
+   "customer_name": null,
+   "customer_tax_id": "100000000000516",
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-16",
+   "invoice_number": "RR-7",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "25.00",
+   "supplier_address": null,
+   "supplier_name": "Rowan Retail Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.25",
+   "total_amount": "26.25"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-customer-address-without-name::improved": {
+  "invoice": {
+   "currency": "GBP",
+   "customer_name": null,
+   "customer_tax_id": "100000000000516",
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-16",
+   "invoice_number": "RR-7",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "25.00",
+   "supplier_address": null,
+   "supplier_name": "Rowan Retail Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.25",
+   "total_amount": "26.25"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-date-order::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Stonecrop Studio Ltd.",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-15",
+   "invoice_number": "AA-5",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "70.00",
+   "supplier_address": null,
+   "supplier_name": "Alder & Ash Products LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.50",
+   "total_amount": "73.50"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "invalid-date-order::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Stonecrop Studio Ltd.",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-10-10",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-15",
+   "invoice_number": "AA-5",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "70.00",
+   "supplier_address": null,
+   "supplier_name": "Alder & Ash Products LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.50",
+   "total_amount": "73.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "dates:logical_order"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Due date is earlier than invoice date; verify both dates."
+   ]
+  }
+ },
+ "invalid-inconsistent-total-with-customer::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Cypress Works FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-11",
+   "invoice_number": "CH-61",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Coastline Hardware LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "110.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Subtotal + tax - discount differs from total by 5.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "invalid-inconsistent-total-with-customer::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Cypress Works FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-11",
+   "invoice_number": "CH-61",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Coastline Hardware LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "110.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Subtotal + tax - discount differs from total by 5.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "invalid-line-item-arithmetic::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Lakeside Studio FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-17",
+   "invoice_number": "WF-8",
+   "line_items": [
+    {
+     "description": "Folders",
+     "line_total": "25.00",
+     "quantity": "2",
+     "tax": null,
+     "tax_rate": null,
+     "unit_price": "10.00"
+    }
+   ],
+   "payment_terms": null,
+   "subtotal": "25.00",
+   "supplier_address": null,
+   "supplier_name": "Wrenfield Office LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.25",
+   "total_amount": "26.25"
+  },
+  "validation": {
+   "checks_failed": [
+    "line_item:1:calculation"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Line item 1 calculation differs from its stated line total."
+   ]
+  }
+ },
+ "invalid-line-item-arithmetic::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Lakeside Studio FZE",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-17",
+   "invoice_number": "WF-8",
+   "line_items": [
+    {
+     "description": "Folders",
+     "line_total": "25.00",
+     "quantity": "2",
+     "tax": null,
+     "tax_rate": null,
+     "unit_price": "10.00"
+    }
+   ],
+   "payment_terms": null,
+   "subtotal": "25.00",
+   "supplier_address": null,
+   "supplier_name": "Wrenfield Office LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.25",
+   "total_amount": "26.25"
+  },
+  "validation": {
+   "checks_failed": [
+    "line_item:1:calculation"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Line item 1 calculation differs from its stated line total."
+   ]
+  }
+ },
+ "invalid-missing-customer::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-09",
+   "invoice_number": "PS-1",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Pebble Stone Trading LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-missing-customer::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-09",
+   "invoice_number": "PS-1",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Pebble Stone Trading LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "invalid-missing-invoice-number::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Riverbend Design Studio Ltd.",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-12",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "75.00",
+   "supplier_address": null,
+   "supplier_name": "Elm Street Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.75",
+   "total_amount": "78.75"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "invalid-missing-invoice-number::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Riverbend Design Studio Ltd.",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-12",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "75.00",
+   "supplier_address": null,
+   "supplier_name": "Elm Street Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.75",
+   "total_amount": "78.75"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "synthetic-10::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-10",
+   "invoice_number": "KEMA-0010",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "200.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 10 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "10.00",
+   "total_amount": "220.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-10::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-11-09",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-10",
+   "invoice_number": "KEMA-0010",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "200.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 10 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "10.00",
+   "total_amount": "220.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-11::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-11-11",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "210.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 11 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "10.50",
+   "total_amount": "220.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "synthetic-11::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-12-11",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-11-11",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "210.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 11 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "10.50",
+   "total_amount": "220.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "synthetic-12::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-12-12",
+   "invoice_number": "KEMA-0012",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "220.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 12 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "11.00",
+   "total_amount": "226.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-12::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2027-01-11",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-12-12",
+   "invoice_number": "KEMA-0012",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "220.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 12 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "11.00",
+   "total_amount": "226.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-13::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-13",
+   "invoice_number": "KEMA-0013",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "230.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 13 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "11.50",
+   "total_amount": "241.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-13::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-02-12",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-13",
+   "invoice_number": "KEMA-0013",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "230.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 13 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "11.50",
+   "total_amount": "241.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-14::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-14",
+   "invoice_number": "KEMA-0014",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "240.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 14 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "12.00",
+   "total_amount": "252.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-14::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-14",
+   "invoice_number": "KEMA-0014",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "240.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 14 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "12.00",
+   "total_amount": "252.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-15::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-15",
+   "invoice_number": "KEMA-0015",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "250.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 15 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "12.50",
+   "total_amount": "272.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-15::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-04-14",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-15",
+   "invoice_number": "KEMA-0015",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "250.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 15 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "12.50",
+   "total_amount": "272.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-16::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-16",
+   "invoice_number": "KEMA-0016",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "260.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 16 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "13.00",
+   "total_amount": "268.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-16::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2026-05-16",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-16",
+   "invoice_number": "KEMA-0016",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "260.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 16 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "13.00",
+   "total_amount": "268.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-17::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-17",
+   "invoice_number": "KEMA-0017",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "270.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 17 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "13.50",
+   "total_amount": "283.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-17::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-06-16",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-17",
+   "invoice_number": "KEMA-0017",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "270.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 17 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "13.50",
+   "total_amount": "283.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-18::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-18",
+   "invoice_number": "KEMA-0018",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "280.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 18 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "14.00",
+   "total_amount": "294.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-18::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-07-18",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-18",
+   "invoice_number": "KEMA-0018",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "280.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 18 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "14.00",
+   "total_amount": "294.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-19::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-07-19",
+   "invoice_number": "KEMA-0019",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "290.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 19 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "14.50",
+   "total_amount": "304.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-19::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-08-18",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-07-19",
+   "invoice_number": "KEMA-0019",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "290.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 19 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "14.50",
+   "total_amount": "304.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-1::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-01",
+   "invoice_number": "KEMA-0001",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "110.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 1 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.50",
+   "total_amount": "115.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-1::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-01-31",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-01",
+   "invoice_number": "KEMA-0001",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "110.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 1 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.50",
+   "total_amount": "115.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-20::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-08-20",
+   "invoice_number": "KEMA-0020",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "300.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 20 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "15.00",
+   "total_amount": "320.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 USD. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-20::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2026-09-19",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-08-20",
+   "invoice_number": "KEMA-0020",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "300.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 20 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "15.00",
+   "total_amount": "320.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 USD. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-21::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-09-21",
+   "invoice_number": "KEMA-0021",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "310.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 21 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "15.50",
+   "total_amount": "325.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-21::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-09-21",
+   "invoice_number": "KEMA-0021",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "310.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 21 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "15.50",
+   "total_amount": "325.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-22::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-22",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "320.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 22 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "16.00",
+   "total_amount": "336.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "synthetic-22::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-11-21",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "missing",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-22",
+   "invoice_number": null,
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "320.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 22 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "16.00",
+   "total_amount": "336.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "required:invoice_number"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Important field is missing: invoice number"
+   ]
+  }
+ },
+ "synthetic-23::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-11-23",
+   "invoice_number": "KEMA-0023",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "330.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 23 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "16.50",
+   "total_amount": "346.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-23::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-12-23",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-11-23",
+   "invoice_number": "KEMA-0023",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "330.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 23 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "16.50",
+   "total_amount": "346.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-24::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-12-24",
+   "invoice_number": "KEMA-0024",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "340.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 24 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "17.00",
+   "total_amount": "352.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-24::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2027-01-23",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-12-24",
+   "invoice_number": "KEMA-0024",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "340.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 24 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "17.00",
+   "total_amount": "352.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-25::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-25",
+   "invoice_number": "KEMA-0025",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "350.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 25 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "17.50",
+   "total_amount": "377.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-25::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-02-24",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-01-25",
+   "invoice_number": "KEMA-0025",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "350.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 25 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "17.50",
+   "total_amount": "377.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-26::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-26",
+   "invoice_number": "KEMA-0026",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "360.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 26 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "18.00",
+   "total_amount": "378.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-26::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-03-28",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-26",
+   "invoice_number": "KEMA-0026",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "360.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 26 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "18.00",
+   "total_amount": "378.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-27::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-27",
+   "invoice_number": "KEMA-0027",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "370.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 27 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "18.50",
+   "total_amount": "388.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-27::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-04-26",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-27",
+   "invoice_number": "KEMA-0027",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "370.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 27 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "18.50",
+   "total_amount": "388.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-28::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-01",
+   "invoice_number": "KEMA-0028",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "380.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 28 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "19.00",
+   "total_amount": "394.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-28::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-01",
+   "invoice_number": "KEMA-0028",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "380.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 28 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "19.00",
+   "total_amount": "394.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-29::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-02",
+   "invoice_number": "KEMA-0029",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "390.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 29 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "19.50",
+   "total_amount": "409.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-29::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-06-01",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-02",
+   "invoice_number": "KEMA-0029",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "390.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 29 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "19.50",
+   "total_amount": "409.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-2::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-02",
+   "invoice_number": "KEMA-0002",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "120.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 2 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "6.00",
+   "total_amount": "126.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-2::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-03-04",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-02-02",
+   "invoice_number": "KEMA-0002",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "120.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 2 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "6.00",
+   "total_amount": "126.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-30::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-03",
+   "invoice_number": "KEMA-0030",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "400.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 30 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "20.00",
+   "total_amount": "430.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-30::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-07-03",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-03",
+   "invoice_number": "KEMA-0030",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "400.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 30 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "20.00",
+   "total_amount": "430.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 EUR. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-3::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-03",
+   "invoice_number": "KEMA-0003",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "130.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 3 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "6.50",
+   "total_amount": "136.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-3::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-04-02",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-03-03",
+   "invoice_number": "KEMA-0003",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "130.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 3 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "6.50",
+   "total_amount": "136.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-4::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-04",
+   "invoice_number": "KEMA-0004",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "140.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 4 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "7.00",
+   "total_amount": "142.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 AED. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-4::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2026-05-04",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-04-04",
+   "invoice_number": "KEMA-0004",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "140.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 4 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "7.00",
+   "total_amount": "142.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-5::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-05",
+   "invoice_number": "KEMA-0005",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "150.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 5 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "7.50",
+   "total_amount": "167.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 USD. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-5::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-06-04",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-05-05",
+   "invoice_number": "KEMA-0005",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "150.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 5 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "7.50",
+   "total_amount": "167.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 10.00 USD. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-6::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-06",
+   "invoice_number": "KEMA-0006",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "160.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 6 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "8.00",
+   "total_amount": "168.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-6::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-07-06",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-06-06",
+   "invoice_number": "KEMA-0006",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "160.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 6 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "8.00",
+   "total_amount": "168.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-7::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-07-07",
+   "invoice_number": "KEMA-0007",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "170.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 7 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "8.50",
+   "total_amount": "178.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-7::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-07-07",
+   "invoice_number": "KEMA-0007",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "170.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 7 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "8.50",
+   "total_amount": "178.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-8::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-08-08",
+   "invoice_number": "KEMA-0008",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "180.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 8 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "9.00",
+   "total_amount": "184.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name",
+    "totals:reconcile"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name",
+    "Subtotal + tax - discount differs from total by 5.00 USD. This is a discrepancy to review, not a fraud finding."
+   ]
+  }
+ },
+ "synthetic-8::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": "5.00",
+   "due_date": "2026-09-07",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-08-08",
+   "invoice_number": "KEMA-0008",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "180.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 8 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "9.00",
+   "total_amount": "184.00"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-9::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-09-09",
+   "invoice_number": "KEMA-0009",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "190.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 9 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "9.50",
+   "total_amount": "199.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "synthetic-9::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": null,
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-10-09",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "missing",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-09-09",
+   "invoice_number": "KEMA-0009",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "190.00",
+   "supplier_address": null,
+   "supplier_name": "Supplier 9 LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "9.50",
+   "total_amount": "199.50"
+  },
+  "validation": {
+   "checks_failed": [
+    "required:customer_name"
+   ],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": true,
+   "status": "review_required",
+   "warnings": [
+    "Important field is missing: customer name"
+   ]
+  }
+ },
+ "valid-bill-to-customer-name-label::baseline": {
+  "invoice": {
+   "currency": "GBP",
+   "customer_name": "Red Fern Creative Ltd",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-05",
+   "invoice_number": "SBP-77",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "200.00",
+   "supplier_address": null,
+   "supplier_name": "Solstice Business Products Inc.",
+   "supplier_tax_id": null,
+   "tax_amount": "10.00",
+   "total_amount": "210.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-bill-to-customer-name-label::improved": {
+  "invoice": {
+   "currency": "GBP",
+   "customer_name": "Red Fern Creative Ltd",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-11-04",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-05",
+   "invoice_number": "SBP-77",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "200.00",
+   "supplier_address": null,
+   "supplier_name": "Solstice Business Products Inc.",
+   "supplier_tax_id": null,
+   "tax_amount": "10.00",
+   "total_amount": "210.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-billed-to-alias::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Birch & Beam Studio LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-06",
+   "invoice_number": "MS-33",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "60.00",
+   "supplier_address": null,
+   "supplier_name": "Meadowline Stationery LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.00",
+   "total_amount": "63.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-billed-to-alias::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Birch & Beam Studio LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-06",
+   "invoice_number": "MS-33",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "60.00",
+   "supplier_address": null,
+   "supplier_name": "Meadowline Stationery LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "3.00",
+   "total_amount": "63.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-billing-details-alias::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Pine & Paper FZE",
+   "customer_tax_id": "100000000000507",
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-07",
+   "invoice_number": "TC-602",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "300.00",
+   "supplier_address": null,
+   "supplier_name": "Tidal Creek Technologies Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "15.00",
+   "total_amount": "315.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-billing-details-alias::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Pine & Paper FZE",
+   "customer_tax_id": "100000000000507",
+   "discount": null,
+   "due_date": "2026-10-21",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-07",
+   "invoice_number": "TC-602",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "300.00",
+   "supplier_address": null,
+   "supplier_name": "Tidal Creek Technologies Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "15.00",
+   "total_amount": "315.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-and-line-item-tax-rate::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Saffron House Design LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-08",
+   "invoice_number": "FO-18",
+   "line_items": [
+    {
+     "description": "Paper",
+     "line_total": "20.00",
+     "quantity": "2",
+     "tax": null,
+     "tax_rate": "5",
+     "unit_price": "10.00"
+    }
+   ],
+   "payment_terms": null,
+   "subtotal": "20.00",
+   "supplier_address": null,
+   "supplier_name": "Foxglove Office Supply LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.00",
+   "total_amount": "21.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile",
+    "line_item:1:calculation"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-and-line-item-tax-rate::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Saffron House Design LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-08",
+   "invoice_number": "FO-18",
+   "line_items": [
+    {
+     "description": "Paper",
+     "line_total": "20.00",
+     "quantity": "2",
+     "tax": null,
+     "tax_rate": "5",
+     "unit_price": "10.00"
+    }
+   ],
+   "payment_terms": null,
+   "subtotal": "20.00",
+   "supplier_address": null,
+   "supplier_name": "Foxglove Office Supply LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "1.00",
+   "total_amount": "21.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile",
+    "line_item:1:calculation"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-billto-following-line::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Orchard Studio FZE",
+   "customer_tax_id": "100000000000501",
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-01",
+   "invoice_number": "CC-501",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Cedar Coast Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-billto-following-line::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Orchard Studio FZE",
+   "customer_tax_id": "100000000000501",
+   "discount": "0.00",
+   "due_date": "2026-10-31",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "extracted",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-01",
+   "invoice_number": "CC-501",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "100.00",
+   "supplier_address": null,
+   "supplier_name": "Cedar Coast Supplies LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "5.00",
+   "total_amount": "105.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-inline::baseline": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Willow & Pine Design LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-02",
+   "invoice_number": "BD-18",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "240.00",
+   "supplier_address": null,
+   "supplier_name": "Blue Dune Trading FZE",
+   "supplier_tax_id": null,
+   "tax_amount": "12.00",
+   "total_amount": "252.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-inline::improved": {
+  "invoice": {
+   "currency": "USD",
+   "customer_name": "Willow & Pine Design LLC",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-02",
+   "invoice_number": "BD-18",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "240.00",
+   "supplier_address": null,
+   "supplier_name": "Blue Dune Trading FZE",
+   "supplier_tax_id": null,
+   "tax_amount": "12.00",
+   "total_amount": "252.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-label-next-line::baseline": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Juniper & Co FZ-LLC",
+   "customer_tax_id": "100000000000504",
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-04",
+   "invoice_number": "GO-900",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "55.00",
+   "supplier_address": null,
+   "supplier_name": "Granite Office Goods LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "2.75",
+   "total_amount": "57.75"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-label-next-line::improved": {
+  "invoice": {
+   "currency": "AED",
+   "customer_name": "Juniper & Co FZ-LLC",
+   "customer_tax_id": "100000000000504",
+   "discount": "0.00",
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "extracted",
+    "discount": "extracted",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-04",
+   "invoice_number": "GO-900",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "55.00",
+   "supplier_address": null,
+   "supplier_name": "Granite Office Goods LLC",
+   "supplier_tax_id": null,
+   "tax_amount": "2.75",
+   "total_amount": "57.75"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-label-same-line::baseline": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Harbor Light Studio GmbH",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": null,
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "missing",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-03",
+   "invoice_number": "MR-204",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "80.00",
+   "supplier_address": null,
+   "supplier_name": "Maple Ridge Paper Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "4.00",
+   "total_amount": "84.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:invoice_date_parseable",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ },
+ "valid-customer-label-same-line::improved": {
+  "invoice": {
+   "currency": "EUR",
+   "customer_name": "Harbor Light Studio GmbH",
+   "customer_tax_id": null,
+   "discount": null,
+   "due_date": "2026-11-02",
+   "field_status": {
+    "currency": "extracted",
+    "customer_name": "extracted",
+    "customer_tax_id": "missing",
+    "discount": "missing",
+    "due_date": "extracted",
+    "invoice_date": "extracted",
+    "invoice_number": "extracted",
+    "payment_terms": "missing",
+    "subtotal": "extracted",
+    "supplier_address": "missing",
+    "supplier_name": "extracted",
+    "supplier_tax_id": "missing",
+    "tax_amount": "extracted",
+    "total_amount": "extracted"
+   },
+   "invoice_date": "2026-10-03",
+   "invoice_number": "MR-204",
+   "line_items": [],
+   "payment_terms": null,
+   "subtotal": "80.00",
+   "supplier_address": null,
+   "supplier_name": "Maple Ridge Paper Ltd.",
+   "supplier_tax_id": null,
+   "tax_amount": "4.00",
+   "total_amount": "84.00"
+  },
+  "validation": {
+   "checks_failed": [],
+   "checks_passed": [
+    "required:supplier_name",
+    "required:customer_name",
+    "required:invoice_number",
+    "required:invoice_date",
+    "required:total_amount",
+    "currency:identified",
+    "dates:logical_order",
+    "totals:reconcile"
+   ],
+   "errors": [],
+   "human_review_required": false,
+   "status": "validated",
+   "warnings": []
+  }
+ }
+}

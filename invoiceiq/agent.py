@@ -73,21 +73,17 @@ def review_invoice(invoice: Invoice) -> dict:
                 args = json.loads(call.arguments)
             except (TypeError, json.JSONDecodeError) as exc:
                 raise ValueError("Model returned malformed tool arguments.") from exc
+            # Tools always run against the invoice the caller submitted, never against
+            # invoice data or amounts the model supplies in tool arguments.
             if call.name == "validate_invoice":
-                inv = Invoice.model_validate(args.get("invoice"))
-                tool_result = validate_invoice(inv).model_dump(mode="json")
+                Invoice.model_validate(args.get("invoice"))  # reject malformed model arguments
+                tool_result = validate_invoice(invoice).model_dump(mode="json")
             elif call.name == "flag_missing_fields":
-                inv = Invoice.model_validate(args.get("invoice"))
-                missing = [field for field in ("supplier_name", "invoice_number", "invoice_date", "currency", "total_amount") if getattr(inv, field) is None]
+                Invoice.model_validate(args.get("invoice"))
+                missing = [field for field in ("supplier_name", "invoice_number", "invoice_date", "currency", "total_amount") if getattr(invoice, field) is None]
                 tool_result = {"missing_fields": missing}
             else:
-                subtotal = args.get("subtotal")
-                tax = args.get("tax_amount")
-                discount = args.get("discount") or 0
-                if subtotal is None or tax is None:
-                    tool_result = {"available": False, "reason": "subtotal and tax are required"}
-                else:
-                    tool_result = {"available": True, "computed_total": str(Decimal(str(subtotal)) + Decimal(str(tax)) - Decimal(str(discount)))}
+                tool_result = run_review_tools({"invoice": invoice_data, "actions": ["calculate_totals"]})["tool_results"][0]["result"]
             collected.append({"tool": call.name, "result": tool_result})
             outputs.append({"type": "function_call_output", "call_id": call.call_id, "output": json.dumps(tool_result)})
         response = client.responses.create(model=settings.model, previous_response_id=response.id, instructions=REVIEW_INSTRUCTIONS, input=outputs, tools=tools, parallel_tool_calls=False, max_output_tokens=500)
