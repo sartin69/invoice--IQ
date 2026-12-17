@@ -35,10 +35,30 @@ def _decimal_variants(value: Decimal) -> set[str]:
     return variants
 
 
+def _ordinal(day: int) -> str:
+    return f"{day}th" if 10 <= day % 100 <= 20 else f"{day}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(day % 10, 'th') }"
+
+
 def _date_variants(value: date) -> set[str]:
-    month = MONTHS[value.month - 1]
-    return {value.isoformat(), f"{value.day} {month} {value.year}", f"{month} {value.day}, {value.year}",
-            f"{value.day} {month[:3]} {value.year}", f"{month[:3]} {value.day}, {value.year}"}
+    """Written forms of a date that count as 'the document says this date'.
+
+    Numeric day/month forms are included only when the order is unambiguous (day > 12, or day == month),
+    mirroring the parser: `03/04/2026` is not accepted as evidence for a particular date.
+    """
+    variants = {value.isoformat(), f"{value.year}/{value.month:02d}/{value.day:02d}", f"{value.year}.{value.month:02d}.{value.day:02d}"}
+    full = MONTHS[value.month - 1]
+    names = {full, full[:3]} | ({"Sept"} if value.month == 9 else set())
+    for name in names:
+        for suffix in ("", "."):
+            label = name + (suffix if len(name) < len(full) else "")
+            for day in {str(value.day), f"{value.day:02d}", _ordinal(value.day)}:
+                for sep in (" ", "-"):
+                    variants |= {f"{day}{sep}{label}{sep}{value.year}", f"{day}{sep}{label},{sep}{value.year}",
+                                 f"{label}{sep}{day}{sep}{value.year}", f"{label}{sep}{day},{sep}{value.year}"}
+    if value.day > 12 or value.day == value.month:
+        for sep in ("/", "-", "."):
+            variants |= {f"{value.day}{sep}{value.month}{sep}{value.year}", f"{value.day:02d}{sep}{value.month:02d}{sep}{value.year}"}
+    return variants
 
 
 def _found(variants: set[str], page_text: str, numeric: bool) -> bool:

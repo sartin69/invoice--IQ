@@ -32,6 +32,28 @@ Wrong values accepted as `validated`: **0 of 88** before and after. Corrupt sour
 
 The cost of this policy is that scanned invoices are never auto-`validated`: all 40 OCR runs now need review, including the 37 that were read perfectly. Using Tesseract word confidences to review only low-confidence fields would reduce that and is a possible refinement.
 
+## OCR word confidence study (8 invoices x 10 conditions, Tesseract)
+
+Question: does Tesseract's own per-word confidence tell us which OCR'd fields are wrong? Conditions: clean, blur (two strengths), rotation (2 and 4 degrees), low resolution (3x and 4x), JPEG quality 20 and 10, and a combined rotate+blur+JPEG case. Each located field's lowest word confidence was compared with whether the parser's value matched the truth. Reproduce with `evaluation.stress.ocr_confidence_study()`.
+
+522 field values were located (505 correct, 17 wrong; 1 could not be located in the OCR output and was skipped).
+
+| Flag fields with confidence below | Wrong fields flagged (of 17) | Correct fields flagged (of 505) |
+|---|---|---|
+| 50 | 4 | 2 |
+| 60 | 5 | 9 |
+| 70 | 8 | 9 |
+| **80 (default)** | **12** | **14** |
+| 85 | 13 | 18 |
+| 90 | 13 | 40 |
+| 95 | 16 | 191 |
+
+What this shows:
+- Confidence is a useful hint: at 80 it catches about 7 in 10 misreads and wrongly flags under 3% of correct fields, so the warning can say which field to check.
+- It is not enough on its own. 4 of 17 wrong values were read with confidence 92 or higher (for example `LLC` read as `LLG` at 94, and `Ltd.` read as `Lid.` at 92 and 96). OCR can be confidently wrong.
+- Therefore the rule "OCR results always need review" stays. Confidence only adds field-level warnings on top of it.
+- Caveats: synthetic renders, one font, 8 invoices; the threshold is tuned on the same data it was measured on, so treat 80 as a starting point, not a validated constant.
+
 ## Remaining limits
 1. The parser does not interpret European number formats; such invoices need human review rather than being parsed.
 2. The 0.02 tolerance accepts cent-level misreads of a total by design.

@@ -37,6 +37,13 @@ It is a set of small, readable heuristics, not an AI:
 
 The live path calls the OpenAI Responses API with the schema, a system prompt that treats the document as untrusted data, and a 30 second timeout. A provider failure raises an error; it never falls back silently to demo output.
 
+## Safety checks added after the stress evaluation
+- `services/source_policy.py`: OCR text is never auto-`validated`.
+- `services/ocr_confidence.py`: Tesseract word scores are mapped to fields; low scores add warnings and mark the field `uncertain`.
+- `services/grounding.py`: every key field's value must be findable in the document text (dates in many formats via `provenance._date_variants`), otherwise the invoice goes to review. Aimed at values a language model made up.
+- `validation.py`: new `line_items:sum_to_subtotal` check for missing or misread lines.
+- `models.InvoiceExtraction`: the schema sent to the model in live mode, converted to `Invoice` by `to_invoice()`.
+
 ## Other pieces
 - **`/review` (`agent.py`)**: a bounded tool-use workflow. In demo mode it runs three allowlisted Python tools. In live mode the model may request tools (at most 2 rounds), but the tools always run on the invoice you submitted, never on data the model supplies.
 - **MCP server (`mcp_server.py`)**: exposes three safe tools over stdio for MCP-compatible clients.

@@ -11,7 +11,7 @@ import pytest
 
 import invoiceiq.agent as agent
 import invoiceiq.services.extraction as extraction
-from invoiceiq.models import FieldStatus, Invoice
+from invoiceiq.models import FieldStatus, Invoice, InvoiceExtraction
 
 LIVE = SimpleNamespace(live_llm=True, api_key="test-key-not-real", model="test-model", max_document_chars=50, demo_mode=False)
 
@@ -37,13 +37,13 @@ def test_live_extraction_request_shape_and_status_backfill(live):
 
     def parse(**kwargs):
         seen.update(kwargs)
-        return SimpleNamespace(output_parsed=Invoice(supplier_name="Acme", total_amount="10"))
+        return SimpleNamespace(output_parsed=InvoiceExtraction(supplier_name="Acme", total_amount="10"))
 
     fake_openai(live, parse=parse, record=seen)
     invoice, mode = extraction.extract_invoice("x" * 200)
     assert mode == "openai"
     assert seen["model"] == "test-model"
-    assert seen["text_format"] is Invoice
+    assert seen["text_format"] is InvoiceExtraction
     assert seen["input"][0]["content"] == extraction.SYSTEM_PROMPT
     assert len(seen["input"][1]["content"]) == 50  # truncated to max_document_chars
     assert seen["client_kwargs"]["timeout"] == 30.0 and seen["client_kwargs"]["max_retries"] == 1

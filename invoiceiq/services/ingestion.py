@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from io import BytesIO
 import logging
 import re
@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 import pymupdf as fitz
 from invoiceiq.config import get_settings
+from invoiceiq.services.ocr_confidence import OcrWord, words_from_tesseract
 
 logger = logging.getLogger(__name__)
 SUPPORTED = {".pdf", ".png", ".jpg", ".jpeg"}
@@ -27,6 +28,14 @@ class DocumentText:
     text: str
     source: str
     page_count: int
+    words: list[OcrWord] = field(default_factory=list)  # OCR words with confidences; empty for digital PDFs
+
+
+def _ocr_page(pytesseract, image, lang: str, page: int) -> tuple[str, list[OcrWord]]:
+    """OCR one page: the text (unchanged behaviour) plus per-word confidences from a second pass."""
+    text = pytesseract.image_to_string(image, lang=lang).strip()
+    data = pytesseract.image_to_data(image, lang=lang, output_type=pytesseract.Output.DICT)
+    return text, words_from_tesseract(data, page)
 
 
 def extract_document(data: bytes, filename: str) -> DocumentText:
@@ -53,16 +62,17 @@ def extract_document(data: bytes, filename: str) -> DocumentText:
         lang = _ocr_language()
         try:
             import pytesseract
-            ocr_parts = []
+            ocr_parts, words = [], []
             for n, page in enumerate(doc, 1):
                 pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                 image = Image.open(BytesIO(pix.tobytes("png")))
-                text = pytesseract.image_to_string(image, lang=lang).strip()
+                text, page_words = _ocr_page(pytesseract, image, lang, n)
                 if text:
                     ocr_parts.append(f"[Page {n}]\n{text}")
+                    words.extend(page_words)
             if not ocr_parts:
                 raise IngestionError("OCR found no readable text in the scanned PDF.")
-            return DocumentText("\n\n".join(ocr_parts), "ocr", count)
+            return DocumentText("\n\n".join(ocr_parts), "ocr", count, words)
         except IngestionError:
             raise
         except Exception as exc:
@@ -76,10 +86,10 @@ def extract_document(data: bytes, filename: str) -> DocumentText:
     lang = _ocr_language()  # validate outside the broad handler below so the specific message is kept
     try:
         import pytesseract
-        text = pytesseract.image_to_string(image, lang=lang).strip()
+        text, words = _ocr_page(pytesseract, image, lang, 1)
     except Exception as exc:
         raise IngestionError("Image OCR needs Tesseract installed and available on PATH. See README OCR setup.") from exc
     if not text:
         raise IngestionError("OCR found no readable text in the image.")
-    return DocumentText(f"[Page 1]\n{text}", "ocr", 1)
+    return DocumentText(f"[Page 1]\n{text}", "ocr", 1, words)
 

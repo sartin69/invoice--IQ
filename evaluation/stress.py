@@ -93,13 +93,18 @@ def _degrade(png: bytes, kind: str) -> bytes:
     img = Image.open(BytesIO(png)).convert("RGB")
     if kind == "blur":
         img = img.filter(ImageFilter.GaussianBlur(1.3))
-    elif kind == "rotate_2deg":
-        img = img.rotate(2, expand=True, fillcolor=(255, 255, 255))
-    elif kind == "low_res":
-        img = img.resize((img.width // 3, img.height // 3)).resize((img.width, img.height))
+    elif kind == "blur_2":
+        img = img.filter(ImageFilter.GaussianBlur(2.0))
+    elif kind in ("rotate_2deg", "rotate_4deg"):
+        img = img.rotate(int(kind[7]), expand=True, fillcolor=(255, 255, 255))
+    elif kind in ("low_res", "low_res_4x"):
+        factor = 4 if kind.endswith("4x") else 3
+        img = img.resize((img.width // factor, img.height // factor)).resize((img.width, img.height))
+    elif kind == "combined":
+        img = img.rotate(2, expand=True, fillcolor=(255, 255, 255)).filter(ImageFilter.GaussianBlur(1.3))
     buf = BytesIO()
-    if kind == "jpeg_q20":
-        img.save(buf, "JPEG", quality=20)
+    if kind in ("jpeg_q20", "jpeg_q10", "combined"):
+        img.save(buf, "JPEG", quality={"jpeg_q20": 20, "jpeg_q10": 10, "combined": 30}[kind])
     else:
         img.save(buf, "PNG")
     return buf.getvalue()
@@ -132,10 +137,54 @@ def ocr_round_trip() -> dict | None:
     return per
 
 
+STUDY_CONDITIONS = ("clean", "blur", "blur_2", "rotate_2deg", "rotate_4deg", "low_res", "low_res_4x", "jpeg_q20", "jpeg_q10", "combined")
+THRESHOLDS = (50, 60, 70, 80, 85, 90, 95)
+
+
+def ocr_confidence_study() -> dict | None:
+    """Does Tesseract's per-word confidence separate fields it got wrong from fields it got right?
+
+    Exploratory: 8 invoices x 10 conditions, synthetic renders, one font. For each located field we record
+    its lowest word confidence and whether the extracted value matches the truth.
+    """
+    if not shutil.which("tesseract"):
+        return None
+    import pymupdf
+    from invoiceiq.services.ingestion import extract_document
+    from invoiceiq.services.ocr_confidence import field_confidence
+    right, wrong, unlocated = [], [], 0
+    for base in _base_cases():
+        page = pymupdf.open().new_page()
+        page.insert_text((60, 70), base["text"], fontsize=11, lineheight=1.5)
+        png = page.get_pixmap(matrix=pymupdf.Matrix(2.5, 2.5)).tobytes("png")
+        for kind in STUDY_CONDITIONS:
+            try:
+                doc = extract_document(_degrade(png, kind), "x.jpg" if kind.startswith("jpeg") or kind == "combined" else "x.png")
+                invoice = demo_extract(doc.text)
+            except Exception:
+                continue
+            actual = invoice.model_dump(mode="json")
+            confidences = field_confidence(invoice, doc.words)
+            for field in ("supplier_name", "customer_name", "invoice_number", "invoice_date", "subtotal", "tax_amount", "total_amount"):
+                if actual[field] is None:
+                    continue
+                ok = _field_matches(field, base["expected"].get(field), actual[field])
+                if field not in confidences:
+                    unlocated += 1
+                    continue
+                (right if ok else wrong).append({"field": field, "conf": confidences[field], "condition": kind, "value": str(actual[field])})
+    table = {t: {"wrong_flagged": sum(w["conf"] < t for w in wrong), "right_flagged": sum(r["conf"] < t for r in right)} for t in THRESHOLDS}
+    return {"fields_right": len(right), "fields_wrong": len(wrong), "fields_not_located": unlocated,
+            "wrong_fields": sorted(wrong, key=lambda w: w["conf"]),
+            "min_conf_of_right_fields": min((r["conf"] for r in right), default=None),
+            "by_threshold": table}
+
+
 def main() -> dict:
     result = {"note": "Synthetic stress inputs; not real-world accuracy.", "text_perturbations": text_perturbations()}
     if "--no-ocr" not in sys.argv:
         result["ocr_round_trip"] = ocr_round_trip() or {"skipped": "Tesseract not installed"}
+        result["ocr_confidence_study"] = ocr_confidence_study() or {"skipped": "Tesseract not installed"}
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "stress_latest.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
