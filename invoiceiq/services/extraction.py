@@ -259,8 +259,30 @@ def _currency(lines: list[str]) -> tuple[str | None, bool]:
     return None, len(codes) > 1 or ambiguous
 
 
+CURRENCY_CODES = "AED|USD|EUR|GBP|INR|CAD|AUD|JPY|CNY|CHF|NZD|SGD|SAR|QAR|KWD|BHD|OMR"
+
+
+def _suspect_amount(value: str) -> bool:
+    """True when a stated amount could be misread, so it must not be parsed as a number.
+
+    `_amount` deliberately reads only a leading numeric prefix. That is wrong for tokens such as
+    `57,75` (decimal comma, would read as 57), `1 050.00` (space thousands, would read as 1) and
+    `252.O0` / `1O5.00` (OCR letters inside a number). Such tokens are reported as uncertain so a
+    human checks the source; the value is never guessed.
+    """
+    text = re.sub(rf"(?i)(?<![A-Za-z])(?:{CURRENCY_CODES})(?![A-Za-z])", " ", value)  # AED1,050.00 / 50.00AED
+    text = re.sub(r"(?i)(?<=\d)(?:CR|DR)(?![A-Za-z])", " ", text)  # credit/debit suffix: 50.00CR
+    if re.search(r"\d,\d{1,2}(?!\d)", text):  # decimal comma or European grouping: 57,75 / 1.050,00
+        return True
+    if re.search(r"(?<![\d.,])\d{1,3}[ \u00a0\u202f]\d{3}(?:[.,]\d{1,2})?(?![\d])", text):  # space thousands
+        return True
+    return any(re.search(r"\d", token) and re.search(r"[A-Za-z]", token) for token in text.split())  # 252.O0
+
+
 def _money_field(lines: list[str], aliases: tuple[str, ...]) -> tuple[Decimal | None, bool]:
     values = _label_values(lines, aliases)
+    if any(_suspect_amount(value) for _, value in values):
+        return None, True
     parsed = [(rank, _amount(value)) for rank, value in values]
     parsed = [(rank, value) for rank, value in parsed if value is not None]
     if not parsed:

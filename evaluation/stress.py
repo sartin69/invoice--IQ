@@ -18,6 +18,7 @@ from pathlib import Path
 
 from invoiceiq.evaluation import FIXTURES, RESULTS, _field_matches
 from invoiceiq.services.extraction import demo_extract
+from invoiceiq.services.source_policy import apply_source_policy
 from invoiceiq.services.validation import validate_invoice
 
 KEY_FIELDS = ("supplier_name", "customer_name", "invoice_number", "invoice_date", "currency", "subtotal", "tax_amount", "total_amount")
@@ -53,15 +54,16 @@ PERTURBATIONS = [
 ]
 
 
-def _outcome(text: str, expected: dict | None) -> dict:
+def _outcome(text: str, expected: dict | None, source: str = "digital_pdf") -> dict:
+    """`status` is what the product reports (after the source policy); `raw_status` ignores the policy."""
     try:
         invoice = demo_extract(text)
         validation = validate_invoice(invoice)
     except Exception as exc:  # a crash is a failure, but never an unsafe acceptance
-        return {"crashed": type(exc).__name__, "status": "error", "fields_ok": False}
+        return {"crashed": type(exc).__name__, "status": "error", "raw_status": "error", "fields_ok": False}
     actual = invoice.model_dump(mode="json")
     fields_ok = None if expected is None else all(_field_matches(f, expected.get(f), actual[f]) for f in KEY_FIELDS)
-    return {"status": validation.status, "fields_ok": fields_ok}
+    return {"status": apply_source_policy(validation, source).status, "raw_status": validation.status, "fields_ok": fields_ok}
 
 
 def text_perturbations() -> dict:
@@ -115,17 +117,18 @@ def ocr_round_trip() -> dict | None:
         png = page.get_pixmap(matrix=pymupdf.Matrix(2.5, 2.5)).tobytes("png")
         for kind in ("clean", "blur", "rotate_2deg", "low_res", "jpeg_q20"):
             name = "x.jpg" if kind == "jpeg_q20" else "x.png"
-            stats = per.setdefault(kind, {"cases": 0, "ocr_failed": 0, "fields_all_correct": 0, "validated": 0, "unsafe_acceptance": 0})
+            stats = per.setdefault(kind, {"cases": 0, "ocr_failed": 0, "fields_all_correct": 0, "validated": 0, "unsafe_acceptance": 0, "unsafe_without_ocr_policy": 0})
             stats["cases"] += 1
             try:
                 doc = extract_document(_degrade(png, kind), name)
-                out = _outcome(doc.text, base["expected"])
+                out = _outcome(doc.text, base["expected"], doc.source)
             except Exception:
                 stats["ocr_failed"] += 1
                 continue
             stats["fields_all_correct"] += int(bool(out["fields_ok"]))
             stats["validated"] += int(out["status"] == "validated")
             stats["unsafe_acceptance"] += int(out["status"] == "validated" and not out["fields_ok"])
+            stats["unsafe_without_ocr_policy"] += int(out["raw_status"] == "validated" and not out["fields_ok"])
     return per
 
 
