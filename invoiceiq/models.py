@@ -42,6 +42,34 @@ class Invoice(BaseModel):
     source_pages: dict[str, list[int]] = Field(default_factory=dict)
 
 
+class InvoiceExtraction(BaseModel):
+    """The shape the language model is asked to fill in (live mode).
+
+    It is the Invoice minus `field_status` and `source_pages`. Those two are free-form dictionaries, which
+    OpenAI's strict structured-output mode does not accept, and the model should not fill them anyway: the
+    code works out field status and provenance itself. Converted to Invoice by `to_invoice()`.
+    """
+    model_config = ConfigDict(extra="forbid")
+    supplier_name: str | None = None
+    supplier_address: str | None = None
+    supplier_tax_id: str | None = None
+    invoice_number: str | None = None
+    invoice_date: date | None = None
+    due_date: date | None = None
+    customer_name: str | None = None
+    customer_tax_id: str | None = None
+    currency: str | None = Field(default=None, description="ISO 4217 currency code when identifiable")
+    subtotal: Decimal | None = None
+    tax_amount: Decimal | None = None
+    discount: Decimal | None = None
+    total_amount: Decimal | None = None
+    payment_terms: str | None = None
+    line_items: list[LineItem] = Field(default_factory=list)
+
+    def to_invoice(self) -> "Invoice":
+        return Invoice.model_validate(self.model_dump())
+
+
 class ValidationResult(BaseModel):
     status: str
     warnings: list[str] = Field(default_factory=list)

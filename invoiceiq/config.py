@@ -19,6 +19,9 @@ class Settings:
     ocr_enabled: bool = os.getenv("OCR_ENABLED", "true").lower() == "true"
     # Tesseract language packs, e.g. "eng" or "eng+ara". Packs must be installed separately.
     ocr_languages: str = os.getenv("OCR_LANGS", "eng")
+    # OCR words scored below this (0-100) are flagged for review. 80 caught 12 of 17 misread fields while
+    # flagging 14 of 505 correct ones on our synthetic study (evaluation/STRESS_REPORT.md). Set 0 to turn off.
+    ocr_confidence_threshold: float = float(os.getenv("OCR_CONFIDENCE_THRESHOLD", "80"))
 
     @property
     def live_llm(self) -> bool:

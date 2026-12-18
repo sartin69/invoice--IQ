@@ -52,6 +52,16 @@ def validate_invoice(invoice: Invoice, tolerance: Decimal | None = None) -> Vali
             else:
                 warnings.append(f"Line item {index} calculation differs from its stated line total.")
                 failed.append(f"line_item:{index}:calculation")
+    # Line items must add up to the subtotal. Each line total includes that line's tax (see the per-line
+    # check above), so compare the sum of the net amounts. Skipped when it cannot be judged: no subtotal,
+    # or any line without a total.
+    if invoice.line_items and invoice.subtotal is not None and all(item.line_total is not None for item in invoice.line_items):
+        net_sum = sum((item.line_total - (item.tax or Decimal("0")) for item in invoice.line_items), Decimal("0"))
+        if abs(net_sum - invoice.subtotal) <= tol:
+            passed.append("line_items:sum_to_subtotal")
+        else:
+            warnings.append(f"Line items add up to {net_sum} but the subtotal is {invoice.subtotal}. A line item may be missing or misread.")
+            failed.append("line_items:sum_to_subtotal")
     if not failed and not warnings:
         return ValidationResult(status="validated", warnings=[], errors=errors, checks_passed=passed, checks_failed=[], human_review_required=False)
     status = "failed" if errors else "review_required"

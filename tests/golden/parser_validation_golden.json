@@ -599,7 +599,8 @@
     "required:total_amount",
     "currency:identified",
     "dates:invoice_date_parseable",
-    "totals:reconcile"
+    "totals:reconcile",
+    "line_items:sum_to_subtotal"
    ],
    "errors": [],
    "human_review_required": true,
@@ -664,7 +665,8 @@
     "required:total_amount",
     "currency:identified",
     "dates:invoice_date_parseable",
-    "totals:reconcile"
+    "totals:reconcile",
+    "line_items:sum_to_subtotal"
    ],
    "errors": [],
    "human_review_required": true,
@@ -4582,7 +4584,8 @@
     "currency:identified",
     "dates:invoice_date_parseable",
     "totals:reconcile",
-    "line_item:1:calculation"
+    "line_item:1:calculation",
+    "line_items:sum_to_subtotal"
    ],
    "errors": [],
    "human_review_required": false,
@@ -4644,7 +4647,8 @@
     "currency:identified",
     "dates:invoice_date_parseable",
     "totals:reconcile",
-    "line_item:1:calculation"
+    "line_item:1:calculation",
+    "line_items:sum_to_subtotal"
    ],
    "errors": [],
    "human_review_required": false,
