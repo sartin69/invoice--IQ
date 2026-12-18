@@ -1,6 +1,6 @@
 # InvoiceIQ synthetic evaluation
 
-Generated with `python -m invoiceiq.evaluation` on 2026-10-13. This evaluates the deterministic demo parser on synthetic text fixtures only. It is not a real-world, OCR, or LLM benchmark.
+Generated with `python -m invoiceiq.evaluation`; last reproduced on 2026-12-17 with identical results after the amount-safety parser change (see `evaluation/STRESS_REPORT.md`); the golden tests lock these numbers. This evaluates the deterministic demo parser on synthetic text fixtures only. It is not a real-world, OCR, or LLM benchmark.
 
 ## Dataset audit
 

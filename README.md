@@ -1,8 +1,14 @@
 # InvoiceIQ
 
+[![tests](https://github.com/sartin69/invoice--iq/actions/workflows/tests.yml/badge.svg)](https://github.com/sartin69/invoice--iq/actions/workflows/tests.yml)
+
 InvoiceIQ is a local invoice extraction and validation prototype. It reads digital PDF text directly, routes scanned PDFs and images to Tesseract OCR when installed, extracts structured fields using a configured OpenAI model or a clearly labelled local demo parser, and runs financial checks in deterministic Python.
 
 It is an assistive review tool. It does not approve invoices, initiate payments, change extracted amounts, or provide accounting/tax advice.
+
+**What this project demonstrates:** a typed extraction pipeline (FastAPI, Pydantic, PyMuPDF, Tesseract, OpenAI structured outputs), deterministic financial validation kept separate from the language model, a reproducible evaluation, adversarial stress testing with documented findings, and CI. Start with [`docs/CODE_WALKTHROUGH.md`](docs/CODE_WALKTHROUGH.md) for a guided tour of the code and [`evaluation/STRESS_REPORT.md`](evaluation/STRESS_REPORT.md) for what the stress tests found and fixed.
+
+**Honest status:** the offline demo parser is tested on synthetic invoices only. Live OpenAI extraction is implemented and tested against a mocked client, but has not been run against the real API. See [Limitations](#limitations).
 
 ## Architecture
 
@@ -36,10 +42,11 @@ flowchart LR
 
 ## Quick start (Windows PowerShell)
 
-Python 3.11+ is recommended. The workspace was inspected with Python 3.13.5.
+Python 3.11 or 3.13 (both run in CI). Requires [Git](https://git-scm.com/).
 
 ```powershell
-cd "C:\Users\sarth\Documents\ChatGPT\project kema"
+git clone https://github.com/sartin69/invoice--iq
+cd invoice--iq
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -51,7 +58,7 @@ python -m invoiceiq
 In a second PowerShell window:
 
 ```powershell
-cd "C:\Users\sarth\Documents\ChatGPT\project kema"
+cd invoice--iq
 .\.venv\Scripts\Activate.ps1
 streamlit run frontend/streamlit_app.py
 ```
@@ -123,7 +130,7 @@ Digital PDFs work without Tesseract. Set `OCR_LANGS` (default `eng`, e.g. `eng+a
 }
 ```
 
-`validated` means implemented checks passed; `review_required` means key fields/checks need review; `failed` is reserved for a hard processing/business error. A discrepancy is not a fraud determination. Missing fields remain null rather than being invented.
+`validated` means implemented checks passed (text read by OCR is never reported as `validated`; see below); `review_required` means key fields/checks need review; `failed` is reserved for a hard processing/business error. A discrepancy is not a fraud determination. Missing fields remain null rather than being invented.
 
 ## Evaluation
 
@@ -153,7 +160,7 @@ pytest -q
 
 Install with `requirements-dev.txt` (adds pytest/httpx). `constraints.txt` holds the exact versions the tests were run against: `pip install -r requirements-dev.txt -c constraints.txt`. CI (`.github/workflows/tests.yml`) runs the suite offline in demo mode.
 
-All tests run offline with generated PDFs and no provider key (182 passing on Python 3.13, Linux, Tesseract 5.3.4). The API-module hang seen on the original Windows machine did not reproduce on Linux; if it recurs, run `pytest tests/test_api.py -x -v` under a shell timeout and check for an inherited `INVOICEIQ_DEMO_MODE`/`OPENAI_API_KEY`. `tests/test_golden.py` locks the parser and validation outputs for every fixture (regenerate with `python tests/golden/generate_golden.py` only for an intended, reviewed behaviour change). `tests/test_live_mocked.py` exercises the live OpenAI code paths with a stubbed client; this checks our wiring, not that the real API accepts the requests. Live provider execution has still never been run.
+All tests run offline with generated PDFs and no provider key (227 passing on Python 3.13, Linux, Tesseract 5.3.4). The API-module hang seen on the original Windows machine did not reproduce on Linux; if it recurs, run `pytest tests/test_api.py -x -v` under a shell timeout and check for an inherited `INVOICEIQ_DEMO_MODE`/`OPENAI_API_KEY`. `tests/test_golden.py` locks the parser and validation outputs for every fixture (regenerate with `python tests/golden/generate_golden.py` only for an intended, reviewed behaviour change). `tests/test_live_mocked.py` exercises the live OpenAI code paths with a stubbed client; this checks our wiring, not that the real API accepts the requests. Live provider execution has still never been run.
 
 ## Controlled review tools and MCP
 
@@ -172,32 +179,13 @@ With the SDK CLI installed, the official development inspector can launch the se
 ## Limitations
 
 - The demo parser uses reusable label and table heuristics. Unusual layouts, OCR errors, unlabelled fields, and complex tax/discount structures can still require human review; demo output is not a measure of real-world model accuracy.
+- OCR-derived results are always routed to human review (`review_required`, check `source:ocr_unverified`) because a misread name or identifier still passes the presence checks. Values are not changed. This is applied by `invoiceiq/services/source_policy.py` after validation; the validation rules themselves are unchanged.
 - `source_pages` is best-effort text matching of the extracted value against page text; it is not a bounding box, and values that do not appear verbatim (for example after normalisation) get no entry.
-- Amounts with decimal commas or garbled characters can be read leniently (`57,75` -> 57); totals reconciliation usually flags the result but the parser does not yet mark such tokens uncertain. OCR misreads of names (`LLC` -> `LLG`) pass validation. See `evaluation/STRESS_REPORT.md`.
+- Amounts that could be misread (decimal commas such as `57,75`, space-grouped thousands such as `1 050.00`, letters inside numbers such as `252.O0`) are reported as `uncertain` instead of being parsed. The parser does not interpret European number formats, so those invoices need human review.
+- Because OCR results always require review, the tool cannot fully automate scanned invoices. Using Tesseract word confidences to review only low-confidence fields is a possible refinement.
+- `failed` status is reserved but not currently produced by the validation rules, which only emit `validated` or `review_required`.
 - OCR quality depends on scan quality/Tesseract language packs; Arabic is not configured by default.
 - The 46 fixtures are synthetic text, not a representative sample of real invoices or varied scanned PDFs. No real model metrics are recorded; OCR was only measured on synthetic renders (stress evaluation).
 - Live OpenAI extraction is implemented but requires credentials and was not run in this environment.
 - Live LLM extraction/tool calling requires credentials and was not exercised in this environment.
 - No database, authentication, retention policy, production hardening, accounting integrations, or compliance claim. Uploaded data is not intentionally persisted by the application.
-
-## Five-minute interview walkthrough
-
-1. Trace upload → extraction → Pydantic → independent arithmetic checks in the architecture diagram.
-2. Start API and Streamlit in demo mode, upload a user-created PDF with the labeled format, and inspect the response.
-3. Make the total inconsistent and show it is flagged but unchanged.
-4. Open `/docs`; run fixture evaluation and describe its boundaries.
-5. Explain provider and OCR boundaries, deterministic tools, MCP tools, and what representative evaluation/data controls production needs.
-
-## Interview questions and concise answers
-
-1. **Why validate totals outside an LLM?** Arithmetic is deterministic and testable; the model extracts candidate values but does not decide reconciliation.
-2. **How do you avoid invented dates?** Missing/uncertain fields are null by contract and represented as missing.
-3. **How are scans handled?** Try PDF text first, then render pages and use Tesseract when installed.
-4. **What if the provider fails?** One bounded SDK request surfaces an error; output is not mislabeled demo data.
-5. **What does `review_required` mean?** Fields are incomplete or a consistency check needs a human to inspect the source.
-6. **What does evaluation establish?** Only measured behavior on included synthetic text fixtures, not model or OCR accuracy.
-7. **Why Pydantic?** A single typed contract validates provider output, API data, and tool arguments.
-8. **How are tools controlled?** Only allowlisted functions run; no arbitrary code or amount mutation is possible.
-9. **REST versus MCP?** REST serves HTTP application requests; MCP describes callable tools to compatible clients; functions can be shared.
-10. **What is needed for production?** Auth, retention controls, security review, representative multilingual evaluation, observability, deployment hardening, and human workflow integration.
-
